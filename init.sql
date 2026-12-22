@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS users (
+    email VARCHAR(128) PRIMARY KEY,
+    username VARCHAR(64) UNIQUE,
+    password CHAR(64) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+    email VARCHAR(128) PRIMARY KEY,
+    token TEXT NOT NULL,
+    expireDate BIGINT(13) NOT NULL,
+    FOREIGN KEY (email) REFERENCES users(email) ON UPDATE CASCADE ON DELETE CASCADE
+);

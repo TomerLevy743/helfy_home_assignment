@@ -1,0 +1,22 @@
+{
+    "name": "helfy-debezium-connector",
+    "config": {
+        "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+        "tasks.max": "1",
+        "database.hostname": "mysql-container",
+        "database.port": "3306",
+        "database.user": "user",
+        "database.password": "password",
+        "database.dbname": "myProject",
+        "database.server.name": "myProject",
+        "table.include.list": "myProject.users",
+        "database.history.kafka.bootstrap.servers": "broker:9093",
+        "database.history.kafka.topic": "schema-changes.myProject",
+        "database.server.id": "10002",
+        "schema.history.internal.kafka.bootstrap.servers": "broker:29092",
+        "schema.history.internal.kafka.topic": "newdb.schema.history",
+        "topic.prefix": "newdb",
+        "topic.delimiter": "_",
+        "topic.naming.strategy": "io.debezium.schema.SchemaTopicNamingStrategy"
+    }
+}
